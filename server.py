@@ -9,6 +9,9 @@ def emot_detector():
     text_to_analyze = request.args.get('textToAnalyze')
     response = emotion_detector(text_to_analyze)
 
+    if response['dominant_emotion'] is None:
+        return "<b>Invalid text! Please try again!</b>"
+
     anger = response['anger']
     disgust = response['disgust']
     fear = response['fear']
